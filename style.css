@@ -1,122 +1,120 @@
-```css
-
 body {
 
-    text-align: center;
+    text-align: center;
 
-    font-family: sans-serif;
+    font-family: sans-serif;
 
-    /* 모바일에서 스크롤 및 확대/축소 방지 */
+    /* 모바일에서 스크롤 및 확대/축소 방지 */
 
-    touch-action: none;
+    touch-action: none;
 
-    overflow: hidden;
+    overflow: hidden;
 
 }
 
 
 #game-container {
 
-    display: inline-block;
+    display: inline-block;
 
-    position: relative;
+    position: relative;
 
-    /* 화면 너비에 맞게 조절, 최대 400px */
+    /* 화면 너비에 맞게 조절, 최대 400px */
 
-    width: 100%;
+    width: 100%;
 
-    max-width: 400px;
+    max-width: 400px;
 
 }
 
 
 #game-board {
 
-    width: 100%; /* 부모 요소 너비에 맞춤 */
+    width: 100%; /* 부모 요소 너비에 맞춤 */
 
-    height: 500px;
+    height: 500px;
 
-    border: 2px solid black;
+    border: 2px solid black;
 
-    margin: 0 auto;
+    margin: 0 auto;
 
-    position: relative;
+    position: relative;
 
-    overflow: hidden;
+    overflow: hidden;
 
-    background-color: #f0f8ff;
+    background-color: #f0f8ff;
 
 }
 
 
 #player {
 
-    width: 50px;
+    width: 50px;
 
-    height: 50px;
+    height: 50px;
 
-    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><g fill="%23A0522D"><circle cx="50" cy="50" r="40"/><circle cx="25" cy="20" r="15"/><circle cx="75" cy="20" r="15"/></g><g fill="%23FFFFFF"><circle cx="35" cy="45" r="8"/><circle cx="65" cy="45" r="8"/></g><g fill="%23000000"><circle cx="35" cy="45" r="4"/><circle cx="65" cy="45" r="4"/><path d="M 35 65 A 15 15 0 0 0 65 65" stroke="black" stroke-width="3" fill="none"/></g></svg>');
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><g fill="%23A0522D"><circle cx="50" cy="50" r="40"/><circle cx="25" cy="20" r="15"/><circle cx="75" cy="20" r="15"/></g><g fill="%23FFFFFF"><circle cx="35" cy="45" r="8"/><circle cx="65" cy="45" r="8"/></g><g fill="%23000000"><circle cx="35" cy="45" r="4"/><circle cx="65" cy="45" r="4"/><path d="M 35 65 A 15 15 0 0 0 65 65" stroke="black" stroke-width="3" fill="none"/></g></svg>');
 
-    background-size: contain;
+    background-size: contain;
 
-    background-repeat: no-repeat;
+    background-repeat: no-repeat;
 
-    position: absolute;
+    position: absolute;
 
-    bottom: 0;
+    bottom: 0;
 
-    left: calc(50% - 25px); /* 중앙에서 시작 */
+    left: calc(50% - 25px); /* 중앙에서 시작 */
 
 }
 
 
 .obstacle {
 
-    position: absolute;
+    position: absolute;
 
 }
 
 
 #fireworks-canvas, #game-over-screen {
 
-    position: absolute;
+    position: absolute;
 
-    top: 0;
+    top: 0;
 
-    left: 50%; /* 가운데 정렬 */
+    left: 50%; /* 가운데 정렬 */
 
-    transform: translateX(-50%);
+    transform: translateX(-50%);
 
-    width: 100%;
+    width: 100%;
 
-    max-width: 400px;
+    max-width: 400px;
 
-    height: 500px;
+    height: 500px;
 
-    pointer-events: none;
+    pointer-events: none;
 
 }
 
 
 #game-over-screen {
 
-    pointer-events: all;
+    pointer-events: all;
 
-    display: none;
+    display: none;
 
-    flex-direction: column;
+    flex-direction: column;
 
-    align-items: center;
+    align-items: center;
 
-    justify-content: center;
+    justify-content: center;
 
-    background-color: rgba(0, 0, 0, 0.75);
+    background-color: rgba(0, 0, 0, 0.75);
 
-    color: white;
+    color: white;
 
-    padding: 20px;
+    padding: 20px;
 
-    box-sizing: border-box; /* 패딩이 크기에 영향을 주지 않도록 */
+    box-sizing: border-box; /* 패딩이 크기에 영향을 주지 않도록 */
 
 }
 
@@ -125,43 +123,43 @@ body {
 
 #controls {
 
-    position: absolute;
+    position: absolute;
 
-    bottom: 20px;
+    bottom: 20px;
 
-    width: 100%;
+    width: 100%;
 
-    display: flex;
+    display: flex;
 
-    justify-content: space-between;
+    justify-content: space-between;
 
-    padding: 0 20px;
+    padding: 0 20px;
 
-    box-sizing: border-box;
+    box-sizing: border-box;
 
 }
 
 
 #controls button {
 
-    width: 80px;
+    width: 80px;
 
-    height: 80px;
+    height: 80px;
 
-    font-size: 30px;
+    font-size: 30px;
 
-    background-color: rgba(0, 0, 0, 0.4);
+    background-color: rgba(0, 0, 0, 0.4);
 
-    color: white;
+    color: white;
 
-    border: 2px solid white;
+    border: 2px solid white;
 
-    border-radius: 50%;
+    border-radius: 50%;
 
-    cursor: pointer;
+    cursor: pointer;
 
-    /* 사용자가 버튼 텍스트를 선택하는 것을 방지 */
+    /* 사용자가 버튼 텍스트를 선택하는 것을 방지 */
 
-    user-select: none;
+    user-select: none;
 
 }

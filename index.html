@@ -1,76 +1,31 @@
-```html
-
 <!DOCTYPE html>
-
 <html lang="ko">
-
 <head>
-
-    <meta charset="UTF-8">
-
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-
-    <title>장애물 피하기 (모바일 버전)</title>
-
-    <link rel="stylesheet" href="style.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
     <title>장애물 피하기</title>
-    
-    <!-- 모바일 디버깅 툴 추가 -->
-    <script src="https://cdn.jsdelivr.net/npm/eruda"></script>
-    <script>eruda.init();</script>
-    
     <link rel="stylesheet" href="style.css">
+    <!-- <script src="https://cdn.jsdelivr.net/npm/eruda"></script>
+    <script>eruda.init();</script> -->
 </head>
-```
-
-</head>
-
 <body>
-
-
-    <h1>장애물 피하기</h1>
-
-    <div id="game-container">
-
-        <div id="game-board">
-
-            <div id="player"></div>
-
-        </div>
-
-        <canvas id="fireworks-canvas"></canvas>
-
-        <div id="game-over-screen">
-
-            <h2>게임 오버!</h2>
-
-            <p>최종 점수: <span id="final-score">0</span></p>
-
-            <button id="restart-button">다시 시작</button>
-
-        </div>
-
-        <!-- 모바일 조작 버튼 추가 -->
-
-        <div id="controls">
-
-            <button id="left-btn">◀</button>
-
-            <button id="right-btn">▶</button>
-
-        </div>
-
-    </div>
-
-    <p>점수: <span id="score">0</span></p>
-
-
-    <script src="script.js"></script>
-
+    <h1>장애물 피하기</h1>
+    <div id="game-container">
+        <div id="game-board">
+            <div id="player"></div>
+        </div>
+        <canvas id="fireworks-canvas"></canvas>
+        <div id="game-over-screen">
+            <h2>게임 오버!</h2>
+            <p>최종 점수: <span id="final-score">0</span></p>
+            <button id="restart-button">다시 시작</button>
+        </div>
+        <div id="controls">
+            <button id="left-btn">◀</button>
+            <button id="right-btn">▶</button>
+        </div>
+    </div>
+    <p>점수: <span id="score">0</span></p>
+    <script src="script.js"></script>
 </body>
-
 </html>
-
-```
