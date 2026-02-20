@@ -1,5 +1,3 @@
-```javascript
-
 // --- 게임 요소 가져오기 ---
 
 const gameContainer = document.getElementById('game-container');
@@ -53,11 +51,11 @@ let moveInterval = null; // 플레이어 이동 인터벌
 
 document.addEventListener('keydown', (e) => {
 
-    if (gameOver) return;
+    if (gameOver) return;
 
-    if (e.key === 'ArrowLeft') movePlayer('left');
+    if (e.key === 'ArrowLeft') movePlayer('left');
 
-    if (e.key === 'ArrowRight') movePlayer('right');
+    if (e.key === 'ArrowRight') movePlayer('right');
 
 });
 
@@ -66,18 +64,18 @@ document.addEventListener('keydown', (e) => {
 
 function startMoving(direction) {
 
-    if (moveInterval) return; // 이미 움직이는 중이면 중복 실행 방지
+    if (moveInterval) return; // 이미 움직이는 중이면 중복 실행 방지
 
-    moveInterval = setInterval(() => movePlayer(direction), 50);
+    moveInterval = setInterval(() => movePlayer(direction), 50);
 
 }
 
 
 function stopMoving() {
 
-    clearInterval(moveInterval);
+    clearInterval(moveInterval);
 
-    moveInterval = null;
+    moveInterval = null;
 
 }
 
@@ -112,24 +110,24 @@ rightBtn.addEventListener('mouseleave', stopMoving);
 
 function movePlayer(direction) {
 
-    const boardWidth = gameBoard.offsetWidth;
+    const boardWidth = gameBoard.offsetWidth;
 
-    const playerWidth = player.offsetWidth;
+    const playerWidth = player.offsetWidth;
 
 
-    if (direction === 'left' && playerPosition > 0) {
+    if (direction === 'left' && playerPosition > 0) {
 
-        playerPosition -= 10;
+        playerPosition -= 10;
 
-    }
+    }
 
-    if (direction === 'right' && playerPosition < (boardWidth - playerWidth)) {
+    if (direction === 'right' && playerPosition < (boardWidth - playerWidth)) {
 
-        playerPosition += 10;
+        playerPosition += 10;
 
-    }
+    }
 
-    player.style.left = playerPosition + 'px';
+    player.style.left = playerPosition + 'px';
 
 }
 
@@ -138,35 +136,35 @@ function movePlayer(direction) {
 
 function createObstacle() {
 
-    // ... (이전 코드와 동일)
+    // ... (이전 코드와 동일)
 
-    const obstacle = document.createElement('div');
+    const obstacle = document.createElement('div');
 
-    obstacle.classList.add('obstacle');
+    obstacle.classList.add('obstacle');
 
-    const size = Math.random() * 30 + 20;
+    const size = Math.random() * 30 + 20;
 
-    obstacle.style.width = size + 'px';
+    obstacle.style.width = size + 'px';
 
-    obstacle.style.height = size + 'px';
+    obstacle.style.height = size + 'px';
 
-    obstacle.style.left = Math.floor(Math.random() * (gameBoard.offsetWidth - size)) + 'px';
+    obstacle.style.left = Math.floor(Math.random() * (gameBoard.offsetWidth - size)) + 'px';
 
-    obstacle.style.top = '0px';
+    obstacle.style.top = '0px';
 
-    const colors = ['#ff4757', '#2ed573', '#1e90ff', '#ffa502'];
+    const colors = ['#ff4757', '#2ed573', '#1e90ff', '#ffa502'];
 
-    obstacle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+    obstacle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
 
-    if (Math.random() > 0.5) {
+    if (Math.random() > 0.5) {
 
-        obstacle.style.borderRadius = '50%';
+        obstacle.style.borderRadius = '50%';
 
-    }
+    }
 
-    gameBoard.appendChild(obstacle);
+    gameBoard.appendChild(obstacle);
 
-    moveObstacle(obstacle);
+    moveObstacle(obstacle);
 
 }
 
@@ -180,19 +178,19 @@ function createObstacle() {
 
 function endGame() {
 
-    gameOver = true;
+    gameOver = true;
 
-    clearInterval(obstacleCreationInterval);
+    clearInterval(obstacleCreationInterval);
 
-    clearInterval(speedIncreaseInterval);
+    clearInterval(speedIncreaseInterval);
 
-    stopMoving(); // 게임 오버 시 플레이어 움직임 정지
+    stopMoving(); // 게임 오버 시 플레이어 움직임 정지
 
-    finalScoreDisplay.textContent = score;
+    finalScoreDisplay.textContent = score;
 
-    gameOverScreen.style.display = 'flex';
+    gameOverScreen.style.display = 'flex';
 
-    launchFireworks();
+    launchFireworks();
 
 }
 
@@ -211,185 +209,185 @@ let fireworks = [];
 
 function launchFireworks() {
 
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < 5; i++) {
 
-        fireworks.push(new Firework());
+        fireworks.push(new Firework());
 
-    }
+    }
 
-    animateFireworks();
+    animateFireworks();
 
 }
 
 
 function animateFireworks() {
 
-    if(!gameOver) return;
+    if(!gameOver) return;
 
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    fireworks.forEach((firework, index) => {
+    fireworks.forEach((firework, index) => {
 
-        if (firework.done) {
+        if (firework.done) {
 
-            fireworks.splice(index, 1);
+            fireworks.splice(index, 1);
 
-        } else {
+        } else {
 
-            firework.update();
+            firework.update();
 
-            firework.draw();
+            firework.draw();
 
-        }
+        }
 
-    });
+    });
 
-    if (fireworks.length < 5 && Math.random() < 0.05) {
+    if (fireworks.length < 5 && Math.random() < 0.05) {
 
-        fireworks.push(new Firework());
+        fireworks.push(new Firework());
 
-    }
+    }
 
-    requestAnimationFrame(animateFireworks);
+    requestAnimationFrame(animateFireworks);
 
 }
 
 
 class Firework { /* ... 이전과 동일 ... */ 
 
-    constructor() {
+    constructor() {
 
-        this.x = Math.random() * canvas.width;
+        this.x = Math.random() * canvas.width;
 
-        this.y = canvas.height;
+        this.y = canvas.height;
 
-        this.sx = Math.random() * 3 - 1.5;
+        this.sx = Math.random() * 3 - 1.5;
 
-        this.sy = Math.random() * -3 - 3;
+        this.sy = Math.random() * -3 - 3;
 
-        this.size = Math.random() * 2 + 1;
+        this.size = Math.random() * 2 + 1;
 
-        this.color = `hsl(${Math.random() * 360}, 100%, 50%)`;
+        this.color = "hsl(" + (Math.random() * 360) + ", 100%, 50%)";
 
-        this.particles = [];
+        this.particles = [];
 
-        this.exploded = false;
+        this.exploded = false;
 
-        this.done = false;
+        this.done = false;
 
-    }
+    }
 
-    update() {
+    update() {
 
-        if (!this.exploded) {
+        if (!this.exploded) {
 
-            this.x += this.sx;
+            this.x += this.sx;
 
-            this.y += this.sy;
+            this.y += this.sy;
 
-            this.sy += 0.05; // gravity
+            this.sy += 0.05; // gravity
 
-            if (this.sy >= 0) {
+            if (this.sy >= 0) {
 
-                this.exploded = true;
+                this.exploded = true;
 
-                for (let i = 0; i < 50; i++) {
+                for (let i = 0; i < 50; i++) {
 
-                    this.particles.push(new Particle(this.x, this.y, this.color));
+                    this.particles.push(new Particle(this.x, this.y, this.color));
 
-                }
+                }
 
-            }
+            }
 
-        } else {
+        } else {
 
-            this.particles.forEach(p => p.update());
+            this.particles.forEach(p => p.update());
 
-            if(this.particles[0] && this.particles[0].alpha <= 0){
+            if(this.particles[0] && this.particles[0].alpha <= 0){
 
-                this.done = true;
+                this.done = true;
 
-            }
+            }
 
-        }
+        }
 
-    }
+    }
 
-    draw() {
+    draw() {
 
-        if (!this.exploded) {
+        if (!this.exploded) {
 
-            ctx.fillStyle = this.color;
+            ctx.fillStyle = this.color;
 
-            ctx.beginPath();
+            ctx.beginPath();
 
-            ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+            ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
 
-            ctx.fill();
+            ctx.fill();
 
-        } else {
+        } else {
 
-            this.particles.forEach(p => p.draw());
+            this.particles.forEach(p => p.draw());
 
-        }
+        }
 
-    }
+    }
 
 }
 
 class Particle { /* ... 이전과 동일 ... */
 
-    constructor(x, y, color) {
+    constructor(x, y, color) {
 
-        this.x = x;
+        this.x = x;
 
-        this.y = y;
+        this.y = y;
 
-        this.angle = Math.random() * Math.PI * 2;
+        this.angle = Math.random() * Math.PI * 2;
 
-        this.speed = Math.random() * 4 + 1;
+        this.speed = Math.random() * 4 + 1;
 
-        this.friction = 0.95;
+        this.friction = 0.95;
 
-        this.gravity = 0.5;
+        this.gravity = 0.5;
 
-        this.alpha = 1;
+        this.alpha = 1;
 
-        this.decay = Math.random() * 0.02 + 0.01;
+        this.decay = Math.random() * 0.02 + 0.01;
 
-        this.color = color;
+        this.color = color;
 
-    }
+    }
 
-    update() {
+    update() {
 
-        this.speed *= this.friction;
+        this.speed *= this.friction;
 
-        this.x += Math.cos(this.angle) * this.speed;
+        this.x += Math.cos(this.angle) * this.speed;
 
-        this.y += Math.sin(this.angle) * this.speed + this.gravity;
+        this.y += Math.sin(this.angle) * this.speed + this.gravity;
 
-        this.alpha -= this.decay;
+        this.alpha -= this.decay;
 
-    }
+    }
 
-    draw() {
+    draw() {
 
-        ctx.save();
+        ctx.save();
 
-        ctx.globalAlpha = this.alpha;
+        ctx.globalAlpha = this.alpha;
 
-        ctx.fillStyle = this.color;
+        ctx.fillStyle = this.color;
 
-        ctx.beginPath();
+        ctx.beginPath();
 
-        ctx.arc(this.x, this.y, 2, 0, Math.PI * 2);
+        ctx.arc(this.x, this.y, 2, 0, Math.PI * 2);
 
-        ctx.fill();
+        ctx.fill();
 
-        ctx.restore();
+        ctx.restore();
 
-    }
+    }
 
 }
 
@@ -402,74 +400,72 @@ restartButton.addEventListener('click', () => location.reload());
 
 function startGame() {
 
-    obstacleCreationInterval = setInterval(createObstacle, 1500);
+    obstacleCreationInterval = setInterval(createObstacle, 1500);
 
-    speedIncreaseInterval = setInterval(() => {
+    speedIncreaseInterval = setInterval(() => {
 
-        obstacleSpeed += 0.5;
+        obstacleSpeed += 0.5;
 
-    }, 5000);
+    }, 5000);
 
 }
 
 function moveObstacle(obstacle) {
 
-    let obstaclePosition = 0;
+    let obstaclePosition = 0;
 
-    const obstacleInterval = setInterval(() => {
+    const obstacleInterval = setInterval(() => {
 
-        if (gameOver) {
+        if (gameOver) {
 
-            clearInterval(obstacleInterval);
+            clearInterval(obstacleInterval);
 
-            return;
+            return;
 
-        }
+        }
 
-        if (obstaclePosition > 500) {
+        if (obstaclePosition > 500) {
 
-            obstacle.remove();
+            obstacle.remove();
 
-            clearInterval(obstacleInterval);
+            clearInterval(obstacleInterval);
 
-            score += Math.floor(obstacleSpeed);
+            score += Math.floor(obstacleSpeed);
 
-            scoreDisplay.textContent = score;
+            scoreDisplay.textContent = score;
 
-        } else {
+        } else {
 
-            obstaclePosition += obstacleSpeed;
+            obstaclePosition += obstacleSpeed;
 
-            obstacle.style.top = obstaclePosition + 'px';
+            obstacle.style.top = obstaclePosition + 'px';
 
-            const playerRect = player.getBoundingClientRect();
+            const playerRect = player.getBoundingClientRect();
 
-            const obstacleRect = obstacle.getBoundingClientRect();
+            const obstacleRect = obstacle.getBoundingClientRect();
 
-            if (
+            if (
 
-                playerRect.left < obstacleRect.right &&
+                playerRect.left < obstacleRect.right &&
 
-                playerRect.right > obstacleRect.left &&
+                playerRect.right > obstacleRect.left &&
 
-                playerRect.top < obstacleRect.bottom &&
+                playerRect.top < obstacleRect.bottom &&
 
-                playerRect.bottom > obstacleRect.top
+                playerRect.bottom > obstacleRect.top
 
-            ) {
+            ) {
 
-                endGame();
+                endGame();
 
-                clearInterval(obstacleInterval);
+                clearInterval(obstacleInterval);
 
-            }
+            }
 
-        }
+        }
 
-    }, 20);
+    }, 20);
 
 }
 
 startGame();
-
-```
